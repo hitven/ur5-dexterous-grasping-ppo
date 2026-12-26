@@ -56,4 +56,4 @@ python evaluate.py \
 - `v22 step_001478272`：100 回合成功率 87.0%，最新成功率最佳模型；
 - `v22 step_001468272`：100 回合成功率 82.0%，成功时食指接触率 17.1%，食指参与率最高。
 
-详细对比和实验结果见 [`ppo/plan.md`](ppo/plan.md)。
+模型权重、关键 100 回合评估报告和最终渲染图：[GitHub Release v0.1.0](https://github.com/hitven/dexgraspnet_ven/releases/tag/v0.1.0)。详细对比和实验结果见 [`ppo/plan.md`](ppo/plan.md)。
