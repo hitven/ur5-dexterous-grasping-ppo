@@ -1,0 +1,12 @@
+# Local legacy / third-party material (not part of the PPO repository)
+.vscode/
+contact_net/
+grasp_generation/
+ppo_old/
+tool/
+third party/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/

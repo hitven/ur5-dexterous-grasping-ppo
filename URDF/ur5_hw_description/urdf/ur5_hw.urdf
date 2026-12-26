@@ -1,0 +1,1182 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="ur5_hw">
+  <link name="world" />
+  <ros2_control name="ur5" type="system">
+    <hardware>
+      <plugin>ur_robot_driver/URPositionHardwareInterface</plugin>
+      <param name="robot_ip">0.0.0.0</param>
+      <param name="script_filename" />
+      <param name="output_recipe_filename" />
+      <param name="input_recipe_filename" />
+      <param name="ur_type">ur5</param>
+      <param name="headless_mode">False</param>
+      <param name="reverse_port">50001</param>
+      <param name="script_sender_port">50002</param>
+      <param name="reverse_ip">0.0.0.0</param>
+      <param name="script_command_port">50004</param>
+      <param name="trajectory_port">50003</param>
+      <param name="tf_prefix" />
+      <param name="non_blocking_read">True</param>
+      <param name="servoj_gain">2000</param>
+      <param name="servoj_lookahead_time">0.03</param>
+      <param name="use_tool_communication">False</param>
+      <param name="kinematics/hash">calib_209549117540498681</param>
+      <param name="tool_voltage">0</param>
+      <param name="tool_voltage_t2" />
+      <param name="tool_parity">0</param>
+      <param name="tool_baud_rate">115200</param>
+      <param name="tool_stop_bits">1</param>
+      <param name="tool_rx_idle_chars">1.5</param>
+      <param name="tool_tx_idle_chars">3.5</param>
+      <param name="tool_device_name">/tmp/ttyUR</param>
+      <param name="tool_tcp_port">54321</param>
+      <param name="keep_alive_count">2</param>
+      <param name="verify_robot_model">False</param>
+      <param name="use_currents_as_efforts">True</param>
+    </hardware>
+    <joint name="shoulder_pan_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="shoulder_lift_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">-1.57</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="elbow_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="wrist_1_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">-1.57</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="wrist_2_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <joint name="wrist_3_joint">
+      <command_interface name="position" />
+      <command_interface name="velocity" />
+      <command_interface name="effort" />
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+      <state_interface name="effort" />
+    </joint>
+    <sensor name="tcp_fts_sensor">
+      <state_interface name="force.x" />
+      <state_interface name="force.y" />
+      <state_interface name="force.z" />
+      <state_interface name="torque.x" />
+      <state_interface name="torque.y" />
+      <state_interface name="torque.z" />
+    </sensor>
+    <sensor name="tcp_pose">
+      <state_interface name="position.x" />
+      <state_interface name="position.y" />
+      <state_interface name="position.z" />
+      <state_interface name="orientation.x" />
+      <state_interface name="orientation.y" />
+      <state_interface name="orientation.z" />
+      <state_interface name="orientation.w" />
+    </sensor>
+    <gpio name="speed_scaling">
+      <state_interface name="speed_scaling_factor" />
+      <param name="initial_speed_scaling_factor">1</param>
+      <command_interface name="target_speed_fraction_cmd" />
+      <command_interface name="target_speed_fraction_async_success" />
+    </gpio>
+    <gpio name="gpio">
+      <command_interface name="standard_digital_output_cmd_0" />
+      <command_interface name="standard_digital_output_cmd_1" />
+      <command_interface name="standard_digital_output_cmd_2" />
+      <command_interface name="standard_digital_output_cmd_3" />
+      <command_interface name="standard_digital_output_cmd_4" />
+      <command_interface name="standard_digital_output_cmd_5" />
+      <command_interface name="standard_digital_output_cmd_6" />
+      <command_interface name="standard_digital_output_cmd_7" />
+      <command_interface name="standard_digital_output_cmd_8" />
+      <command_interface name="standard_digital_output_cmd_9" />
+      <command_interface name="standard_digital_output_cmd_10" />
+      <command_interface name="standard_digital_output_cmd_11" />
+      <command_interface name="standard_digital_output_cmd_12" />
+      <command_interface name="standard_digital_output_cmd_13" />
+      <command_interface name="standard_digital_output_cmd_14" />
+      <command_interface name="standard_digital_output_cmd_15" />
+      <command_interface name="standard_digital_output_cmd_16" />
+      <command_interface name="standard_digital_output_cmd_17" />
+      <command_interface name="standard_digital_output_cmd_18" />
+      <command_interface name="standard_digital_output_cmd_19" />
+      <command_interface name="standard_digital_output_cmd_20" />
+      <command_interface name="standard_digital_output_cmd_21" />
+      <command_interface name="standard_analog_output_cmd_0" />
+      <command_interface name="standard_analog_output_cmd_1" />
+      <command_interface name="analog_output_domain_cmd" />
+      <command_interface name="tool_voltage_cmd" />
+      <command_interface name="tool_voltage_t2_cmd" />
+      <command_interface name="io_async_success" />
+      <state_interface name="digital_output_0" />
+      <state_interface name="digital_output_1" />
+      <state_interface name="digital_output_2" />
+      <state_interface name="digital_output_3" />
+      <state_interface name="digital_output_4" />
+      <state_interface name="digital_output_5" />
+      <state_interface name="digital_output_6" />
+      <state_interface name="digital_output_7" />
+      <state_interface name="digital_output_8" />
+      <state_interface name="digital_output_9" />
+      <state_interface name="digital_output_10" />
+      <state_interface name="digital_output_11" />
+      <state_interface name="digital_output_12" />
+      <state_interface name="digital_output_13" />
+      <state_interface name="digital_output_14" />
+      <state_interface name="digital_output_15" />
+      <state_interface name="digital_output_16" />
+      <state_interface name="digital_output_17" />
+      <state_interface name="digital_output_18" />
+      <state_interface name="digital_output_19" />
+      <state_interface name="digital_output_20" />
+      <state_interface name="digital_output_21" />
+      <state_interface name="digital_input_0" />
+      <state_interface name="digital_input_1" />
+      <state_interface name="digital_input_2" />
+      <state_interface name="digital_input_3" />
+      <state_interface name="digital_input_4" />
+      <state_interface name="digital_input_5" />
+      <state_interface name="digital_input_6" />
+      <state_interface name="digital_input_7" />
+      <state_interface name="digital_input_8" />
+      <state_interface name="digital_input_9" />
+      <state_interface name="digital_input_10" />
+      <state_interface name="digital_input_11" />
+      <state_interface name="digital_input_12" />
+      <state_interface name="digital_input_13" />
+      <state_interface name="digital_input_14" />
+      <state_interface name="digital_input_15" />
+      <state_interface name="digital_input_16" />
+      <state_interface name="digital_input_17" />
+      <state_interface name="tool_t1_digital_input_0" />
+      <state_interface name="tool_t1_digital_input_1" />
+      <state_interface name="tool_t1_digital_input_2" />
+      <state_interface name="tool_t1_configurable_digital_input_0" />
+      <state_interface name="tool_t1_configurable_digital_input_1" />
+      <state_interface name="tool_t1_connected" />
+      <state_interface name="standard_analog_output_0" />
+      <state_interface name="standard_analog_output_1" />
+      <state_interface name="standard_analog_input_0" />
+      <state_interface name="standard_analog_input_1" />
+      <state_interface name="analog_io_type_0" />
+      <state_interface name="analog_io_type_1" />
+      <state_interface name="analog_io_type_2" />
+      <state_interface name="analog_io_type_3" />
+      <state_interface name="tool_mode" />
+      <state_interface name="tool_output_voltage" />
+      <state_interface name="tool_output_current" />
+      <state_interface name="tool_temperature" />
+      <state_interface name="tool_flange_type" />
+      <state_interface name="tool_output_voltage_2" />
+      <state_interface name="tool_output_current_2" />
+      <state_interface name="tool_analog_input_0" />
+      <state_interface name="tool_analog_input_1" />
+      <state_interface name="tool_analog_input_type_0" />
+      <state_interface name="tool_analog_input_type_1" />
+      <state_interface name="robot_mode" />
+      <state_interface name="robot_status_bit_0" />
+      <state_interface name="robot_status_bit_1" />
+      <state_interface name="robot_status_bit_2" />
+      <state_interface name="robot_status_bit_3" />
+      <state_interface name="safety_mode" />
+      <state_interface name="safety_status_bit_0" />
+      <state_interface name="safety_status_bit_1" />
+      <state_interface name="safety_status_bit_2" />
+      <state_interface name="safety_status_bit_3" />
+      <state_interface name="safety_status_bit_4" />
+      <state_interface name="safety_status_bit_5" />
+      <state_interface name="safety_status_bit_6" />
+      <state_interface name="safety_status_bit_7" />
+      <state_interface name="safety_status_bit_8" />
+      <state_interface name="safety_status_bit_9" />
+      <state_interface name="safety_status_bit_10" />
+      <state_interface name="program_running" />
+    </gpio>
+    <gpio name="payload">
+      <command_interface name="mass" />
+      <command_interface name="cog.x" />
+      <command_interface name="cog.y" />
+      <command_interface name="cog.z" />
+      <command_interface name="inertia.ixx" />
+      <command_interface name="inertia.iyy" />
+      <command_interface name="inertia.izz" />
+      <command_interface name="inertia.ixy" />
+      <command_interface name="inertia.ixz" />
+      <command_interface name="inertia.iyz" />
+      <command_interface name="transition_time" />
+      <command_interface name="payload_async_success" />
+      <state_interface name="mass" />
+      <state_interface name="cog.x" />
+      <state_interface name="cog.y" />
+      <state_interface name="cog.z" />
+      <state_interface name="inertia.ixx" />
+      <state_interface name="inertia.iyy" />
+      <state_interface name="inertia.izz" />
+      <state_interface name="inertia.ixy" />
+      <state_interface name="inertia.ixz" />
+      <state_interface name="inertia.iyz" />
+    </gpio>
+    <gpio name="friction_model">
+      <command_interface name="viscous_0" />
+      <command_interface name="viscous_1" />
+      <command_interface name="viscous_2" />
+      <command_interface name="viscous_3" />
+      <command_interface name="viscous_4" />
+      <command_interface name="viscous_5" />
+      <command_interface name="coulomb_0" />
+      <command_interface name="coulomb_1" />
+      <command_interface name="coulomb_2" />
+      <command_interface name="coulomb_3" />
+      <command_interface name="coulomb_4" />
+      <command_interface name="coulomb_5" />
+      <command_interface name="async_success" />
+    </gpio>
+    <gpio name="resend_robot_program">
+      <command_interface name="resend_robot_program_cmd" />
+      <command_interface name="resend_robot_program_async_success" />
+    </gpio>
+    <gpio name="hand_back_control">
+      <command_interface name="hand_back_control_cmd" />
+      <command_interface name="hand_back_control_async_success" />
+    </gpio>
+    <gpio name="zero_ftsensor">
+      <command_interface name="zero_ftsensor_cmd" />
+      <command_interface name="zero_ftsensor_async_success" />
+    </gpio>
+    <gpio name="freedrive_mode">
+      <command_interface name="async_success" />
+      <command_interface name="enable" />
+      <command_interface name="abort" />
+    </gpio>
+    <gpio name="tool_contact">
+      <command_interface name="tool_contact_set_state" />
+      <state_interface name="tool_contact_result" />
+      <state_interface name="tool_contact_state" />
+    </gpio>
+    <gpio name="system_interface">
+      <state_interface name="initialized" />
+    </gpio>
+    <gpio name="force_mode">
+      <command_interface name="task_frame_x" />
+      <command_interface name="task_frame_y" />
+      <command_interface name="task_frame_z" />
+      <command_interface name="task_frame_rx" />
+      <command_interface name="task_frame_ry" />
+      <command_interface name="task_frame_rz" />
+      <command_interface name="selection_vector_x" />
+      <command_interface name="selection_vector_y" />
+      <command_interface name="selection_vector_z" />
+      <command_interface name="selection_vector_rx" />
+      <command_interface name="selection_vector_ry" />
+      <command_interface name="selection_vector_rz" />
+      <command_interface name="wrench_x" />
+      <command_interface name="wrench_y" />
+      <command_interface name="wrench_z" />
+      <command_interface name="wrench_rx" />
+      <command_interface name="wrench_ry" />
+      <command_interface name="wrench_rz" />
+      <command_interface name="limits_x" />
+      <command_interface name="limits_y" />
+      <command_interface name="limits_z" />
+      <command_interface name="limits_rx" />
+      <command_interface name="limits_ry" />
+      <command_interface name="limits_rz" />
+      <command_interface name="type" />
+      <command_interface name="damping" />
+      <command_interface name="gain_scaling" />
+      <command_interface name="disable_cmd" />
+      <command_interface name="force_mode_async_success" />
+    </gpio>
+    <gpio name="trajectory_passthrough">
+      <command_interface name="setpoint_positions_0" />
+      <command_interface name="setpoint_positions_1" />
+      <command_interface name="setpoint_positions_2" />
+      <command_interface name="setpoint_positions_3" />
+      <command_interface name="setpoint_positions_4" />
+      <command_interface name="setpoint_positions_5" />
+      <command_interface name="setpoint_velocities_0" />
+      <command_interface name="setpoint_velocities_1" />
+      <command_interface name="setpoint_velocities_2" />
+      <command_interface name="setpoint_velocities_3" />
+      <command_interface name="setpoint_velocities_4" />
+      <command_interface name="setpoint_velocities_5" />
+      <command_interface name="setpoint_accelerations_0" />
+      <command_interface name="setpoint_accelerations_1" />
+      <command_interface name="setpoint_accelerations_2" />
+      <command_interface name="setpoint_accelerations_3" />
+      <command_interface name="setpoint_accelerations_4" />
+      <command_interface name="setpoint_accelerations_5" />
+      <command_interface name="transfer_state" />
+      <command_interface name="time_from_start" />
+      <command_interface name="abort" />
+    </gpio>
+    <gpio name="get_robot_software_version">
+      <state_interface name="get_version_major">
+        <param name="initial_value">1</param>
+      </state_interface>
+      <state_interface name="get_version_minor" />
+      <state_interface name="get_version_build" />
+      <state_interface name="get_version_bugfix" />
+    </gpio>
+  </ros2_control>
+  <link name="base_link" />
+  <link name="base_link_inertia">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/base.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/base.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="4.0" />
+      <origin rpy="0 0 0" xyz="0 0 0" />
+      <inertia ixx="0.00443333156" ixy="0.0" ixz="0.0" iyy="0.00443333156" iyz="0.0" izz="0.0072" />
+    </inertial>
+  </link>
+  <link name="shoulder_link">
+    <visual>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/shoulder.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/shoulder.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="3.7" />
+      <origin rpy="0 0 0" xyz="0.0 -0.00193 -0.02561" />
+      <inertia ixx="0.014972358333333331" ixy="0" ixz="0" iyy="0.014972358333333331" iyz="0" izz="0.01040625" />
+    </inertial>
+  </link>
+  <link name="upper_arm_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.13585" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/upperarm.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.13585" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/upperarm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="8.393" />
+      <origin rpy="0 1.570796326794897 0" xyz="-0.2125 0.0 0.11336" />
+      <inertia ixx="0.13388583541666665" ixy="0" ixz="0" iyy="0.13388583541666665" iyz="0" izz="0.0151074" />
+    </inertial>
+  </link>
+  <link name="forearm_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.0165" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/forearm.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 -1.5707963267948966" xyz="0 0 0.0165" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/forearm.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="2.33" />
+      <origin rpy="0 1.570796326794897 0" xyz="-0.24225 0.0 0.0265" />
+      <inertia ixx="0.031216803515624995" ixy="0" ixz="0" iyy="0.031216803515624995" iyz="0" izz="0.004095" />
+    </inertial>
+  </link>
+  <link name="wrist_1_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.093" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/wrist1.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.093" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/wrist1.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.219" />
+      <origin rpy="0 0 0" xyz="0.0 -0.01634 -0.0018" />
+      <inertia ixx="0.002013889583333333" ixy="0" ixz="0" iyy="0.002013889583333333" iyz="0" izz="0.0021942" />
+    </inertial>
+  </link>
+  <link name="wrist_2_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 -0.095" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/wrist2.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="0 0 -0.095" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/wrist2.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="1.219" />
+      <origin rpy="0 0 0" xyz="0.0 0.01634 -0.0018" />
+      <inertia ixx="0.0018310395833333333" ixy="0" ixz="0" iyy="0.0018310395833333333" iyz="0" izz="0.0021942" />
+    </inertial>
+  </link>
+  <link name="wrist_3_link">
+    <visual>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0818" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/visual/wrist3.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.5707963267948966 0 0" xyz="0 0 -0.0818" />
+      <geometry>
+        <mesh filename="../../ur5_description/meshes/ur5/collision/wrist3.stl" />
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1879" />
+      <origin rpy="0 0 0" xyz="0.0 0.0 -0.001159" />
+      <inertia ixx="8.062475833333332e-05" ixy="0" ixz="0" iyy="8.062475833333332e-05" iyz="0" izz="0.0001321171875" />
+    </inertial>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0 0" />
+    <parent link="world" />
+    <child link="base_link" />
+  </joint>
+  <joint name="base_link-base_link_inertia" type="fixed">
+    <parent link="base_link" />
+    <child link="base_link_inertia" />
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+  </joint>
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link_inertia" />
+    <child link="shoulder_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.089159" />
+    <axis xyz="0 0 1" />
+    <limit effort="150.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="shoulder_lift_joint" type="revolute">
+    <parent link="shoulder_link" />
+    <child link="upper_arm_link" />
+    <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="150.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm_link" />
+    <child link="forearm_link" />
+    <origin rpy="0 0 0" xyz="-0.425 0 0" />
+    <axis xyz="0 0 1" />
+    <limit effort="150.0" lower="-3.141592653589793" upper="3.141592653589793" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="wrist_1_joint" type="revolute">
+    <parent link="forearm_link" />
+    <child link="wrist_1_link" />
+    <origin rpy="0 0 0" xyz="-0.39225 0 0.10915" />
+    <axis xyz="0 0 1" />
+    <limit effort="28.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="wrist_2_joint" type="revolute">
+    <parent link="wrist_1_link" />
+    <child link="wrist_2_link" />
+    <origin rpy="1.570796327 0 0" xyz="0 -0.09465 -1.941303950897609e-11" />
+    <axis xyz="0 0 1" />
+    <limit effort="28.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <joint name="wrist_3_joint" type="revolute">
+    <parent link="wrist_2_link" />
+    <child link="wrist_3_link" />
+    <origin rpy="1.570796326589793 3.141592653589793 3.141592653589793" xyz="0 0.0823 -1.688001216681175e-11" />
+    <axis xyz="0 0 1" />
+    <limit effort="28.0" lower="-6.283185307179586" upper="6.283185307179586" velocity="3.141592653589793" />
+    <dynamics damping="0" friction="0" />
+  </joint>
+  <link name="ft_frame" />
+  <joint name="wrist_3_link-ft_frame" type="fixed">
+    <parent link="wrist_3_link" />
+    <child link="ft_frame" />
+    <origin rpy="3.141592653589793 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="base" />
+  <joint name="base_link-base_fixed_joint" type="fixed">
+    <origin rpy="0 0 3.141592653589793" xyz="0 0 0" />
+    <parent link="base_link" />
+    <child link="base" />
+  </joint>
+  <link name="flange" />
+  <joint name="wrist_3-flange" type="fixed">
+    <parent link="wrist_3_link" />
+    <child link="flange" />
+    <origin rpy="0 -1.5707963267948966 -1.5707963267948966" xyz="0 0 0" />
+  </joint>
+  <link name="tool0" />
+  <joint name="flange-tool0" type="fixed">
+    <origin rpy="1.5707963267948966 0 1.5707963267948966" xyz="0 0 0" />
+    <parent link="flange" />
+    <child link="tool0" />
+  </joint>
+  <link name="hw_base_link">
+    <inertial>
+      <origin xyz="8.14960599004877E-11 9.32739128989279E-16 0.0344690087649867" rpy="0 0 0" />
+      <mass value="0.00966459652042726" />
+      <inertia ixx="7.493687527586E-06" ixy="-1.07695734618675E-14" ixz="-6.20268638003878E-15" iyy="7.49368766329176E-06" iyz="8.12339562614973E-21" izz="4.8702368211172E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="hw_Link17">
+    <inertial>
+      <origin xyz="0.00104742449800013 4.18742940100142E-09 0.0655812410146681" rpy="0 0 0" />
+      <mass value="0.0192464711460036" />
+      <inertia ixx="4.87683164020453E-06" ixy="4.51987391247882E-12" ixz="4.22162256862517E-07" iyy="3.67090958015703E-06" iyz="1.00643924593942E-12" izz="4.36271702497582E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link17.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link17.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint17" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="hw_base_link" />
+    <child link="hw_Link17" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2" upper="2" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="hw_Link18">
+    <inertial>
+      <origin xyz="-0.00529999999999985 -1.67834496300756E-16 1.25308999288087E-11" rpy="0 0 0" />
+      <mass value="0.000135063608248514" />
+      <inertia ixx="3.07592466743278E-09" ixy="4.01423578504604E-23" ixz="-1.11805822225348E-19" iyy="2.03295175621336E-10" iyz="2.4884150162822E-23" izz="3.02863597549736E-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link18.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link18.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint18" type="revolute">
+    <origin xyz="0.0053 0 0.0976" rpy="0 0 0" />
+    <parent link="hw_Link17" />
+    <child link="hw_Link18" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-0.6" upper="0.6" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="hw_Link19">
+    <inertial>
+      <origin xyz="0.00023053094551112 0.0100008228784477 0.0066979841208519" rpy="0 0 0" />
+      <mass value="0.00355185167062333" />
+      <inertia ixx="2.54044120229223E-07" ixy="-2.12866763384775E-11" ixz="8.14988893490105E-09" iyy="2.33474552746394E-07" iyz="9.52889048212941E-12" izz="4.07338077203167E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link19.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link19.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint19" type="revolute">
+    <origin xyz="-0.0053 -0.01 0" rpy="0 0 0" />
+    <parent link="hw_Link18" />
+    <child link="hw_Link19" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.2" upper="1.2" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="hw_Link20">
+    <inertial>
+      <origin xyz="-0.00309302338120386 -0.00125426450331947 0.156122926607978" rpy="0 0 0" />
+      <mass value="0.0411587478747779" />
+      <inertia ixx="4.21215427610381E-05" ixy="1.39205532297464E-07" ixz="1.85758485573144E-07" iyy="2.40404131657372E-05" iyz="-2.18995953181018E-06" izz="1.97887791376015E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link20.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link20.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint20" type="fixed">
+    <origin xyz="0 0.01 -0.0976" rpy="0 0 0" />
+    <parent link="hw_Link19" />
+    <child link="hw_Link20" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="hw_Link1">
+    <inertial>
+      <origin xyz="-0.000640437568114771 0.0078000038537789 0.0158974536682336" rpy="0 0 0" />
+      <mass value="0.00268352147947179" />
+      <inertia ixx="2.37965431260136E-07" ixy="9.32664950572213E-14" ixz="-1.83333964887811E-09" iyy="2.65094986020932E-07" iyz="1.46888531446038E-13" izz="5.827033071214E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="-0.0005 -0.0378 0.197" rpy="0 0 0" />
+    <parent link="hw_Link20" />
+    <child link="hw_Link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link5">
+    <inertial>
+      <origin xyz="-0.000948042293615448 0.00459999275300455 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957312E-08" ixy="-6.89568725331384E-11" ixz="-3.7352218325337E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412654E-10" izz="3.96833736894024E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link5.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="hw_Link1" />
+    <child link="hw_Link5" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link9">
+    <inertial>
+      <origin xyz="-0.000967453802220339 0.00665076394070711 0.0109710648678496" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.3476513073838E-08" ixy="1.35173566259434E-12" ixz="3.00910135617785E-09" iyy="1.0194798651905E-07" iyz="1.8965425783034E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link9.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint9" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="hw_Link5" />
+    <child link="hw_Link9" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link2">
+    <inertial>
+      <origin xyz="-0.000640437568114813 0.00780000385377884 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.00268352147947178" />
+      <inertia ixx="2.37965431260134E-07" ixy="9.3266495146764E-14" ixz="-1.83333964887856E-09" iyy="2.6509498602093E-07" iyz="1.46888531114641E-13" izz="5.82703307121402E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="-0.0005 -0.0189 0.201" rpy="0 0 0" />
+    <parent link="hw_Link20" />
+    <child link="hw_Link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link6">
+    <inertial>
+      <origin xyz="-0.000948042293615448 0.00459999275300455 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957312E-08" ixy="-6.89568725331564E-11" ixz="-3.73522183253382E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412653E-10" izz="3.96833736894025E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link6.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="hw_Link2" />
+    <child link="hw_Link6" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link10">
+    <inertial>
+      <origin xyz="-0.000967453802220353 0.00665076394070707 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.34765130738382E-08" ixy="1.35173566257092E-12" ixz="3.00910135617791E-09" iyy="1.01947986519051E-07" iyz="1.89654257834289E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link10.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint10" type="revolute">
+    <origin xyz="0 -0.002 0.023" rpy="0 0 0" />
+    <parent link="hw_Link6" />
+    <child link="hw_Link10" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link3">
+    <inertial>
+      <origin xyz="-0.000640437568114813 0.00780000385377888 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.0026835214794718" />
+      <inertia ixx="2.37965431260137E-07" ixy="9.32664950792759E-14" ixz="-1.83333964887831E-09" iyy="2.65094986020933E-07" iyz="1.46888531646297E-13" izz="5.82703307121402E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.0005 -0.0001 0.204" rpy="0 0 0" />
+    <parent link="hw_Link20" />
+    <child link="hw_Link3" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link7">
+    <inertial>
+      <origin xyz="-0.000948042293612852 0.00459999275300461 0.0119510087889999" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957307E-08" ixy="-6.89568725331653E-11" ixz="-3.73522183253372E-09" iyy="1.12747725827414E-07" iyz="-7.61642903412619E-10" izz="3.96833736894024E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link7.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint7" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="hw_Link3" />
+    <child link="hw_Link7" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link11">
+    <inertial>
+      <origin xyz="-0.000967453802220339 0.00665076394070706 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.34765130738383E-08" ixy="1.35173566257207E-12" ixz="3.0091013561778E-09" iyy="1.01947986519051E-07" iyz="1.89654257834741E-11" izz="2.74534598543648E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link11.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint11" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="hw_Link7" />
+    <child link="hw_Link11" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link4">
+    <inertial>
+      <origin xyz="-0.000640437568114799 0.00780000385377884 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.00268352147947179" />
+      <inertia ixx="2.37965431260136E-07" ixy="9.32664950790747E-14" ixz="-1.83333964887832E-09" iyy="2.65094986020932E-07" iyz="1.46888531293117E-13" izz="5.827033071214E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link4.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.0005 0.0227 0.202" rpy="0 0 0" />
+    <parent link="hw_Link20" />
+    <child link="hw_Link4" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link8">
+    <inertial>
+      <origin xyz="-0.000948042293615392 0.00459999275300457 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.7122698295731E-08" ixy="-6.89568725331748E-11" ixz="-3.73522183253379E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412697E-10" izz="3.96833736894025E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link8.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint8" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="hw_Link4" />
+    <child link="hw_Link8" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link12">
+    <inertial>
+      <origin xyz="-0.000967453802220367 0.00665076394070706 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.00177815014034459" />
+      <inertia ixx="8.34765130738382E-08" ixy="1.35173566258012E-12" ixz="3.00910135617783E-09" iyy="1.01947986519051E-07" iyz="1.89654257834041E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link12.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint12" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="hw_Link8" />
+    <child link="hw_Link12" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link13">
+    <inertial>
+      <origin xyz="-0.0030242461011071 8.50957165800213E-05 -0.00996606361116897" rpy="0 0 0" />
+      <mass value="0.00201168197932093" />
+      <inertia ixx="9.84653980387115E-08" ixy="2.83693730313743E-09" ixz="5.73124204912732E-09" iyy="9.52015668929686E-08" iyz="-1.439128989169E-08" izz="8.74022187723639E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link13.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint13" type="revolute">
+    <origin xyz="0.001 0.0271 0.1428" rpy="0 0 0" />
+    <parent link="hw_Link20" />
+    <child link="hw_Link13" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.6" upper="0.6" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link14">
+    <inertial>
+      <origin xyz="-0.00100379141431924 0.0122949361090271 -0.021119036264225" rpy="0 0 0" />
+      <mass value="0.00315372983755059" />
+      <inertia ixx="4.25008406754858E-07" ixy="3.48459297627163E-10" ixz="5.63608120963836E-09" iyy="4.54635054215775E-07" iyz="1.87355765609577E-08" izz="8.95048443276785E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link14.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint14" type="revolute">
+    <origin xyz="0.0025 -0.010653 -0.013455" rpy="1.5708 -1.2217 -1.5708" />
+    <parent link="hw_Link13" />
+    <child link="hw_Link14" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link15">
+    <inertial>
+      <origin xyz="-0.000991394833066025 0.00765169774835493 -0.0156473745307425" rpy="0 0 0" />
+      <mass value="0.00253318756949367" />
+      <inertia ixx="2.22763401835552E-07" ixy="-7.66009884936652E-13" ixz="9.51893665663472E-09" iyy="2.51333640651162E-07" iyz="-1.14456840403025E-12" izz="7.05587040423003E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link15.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link15.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint15" type="revolute">
+    <origin xyz="-3.0175E-05 0.0050983 -0.04" rpy="0 0 0" />
+    <parent link="hw_Link14" />
+    <child link="hw_Link15" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="hw_Link16">
+    <inertial>
+      <origin xyz="-0.000784092215656298 0.0076488594141118 -0.0105310197934569" rpy="0 0 0" />
+      <mass value="0.00187068866051377" />
+      <inertia ixx="1.00028129939002E-07" ixy="-4.88651137992543E-12" ixz="-2.85009425823171E-09" iyy="1.22360663134242E-07" iyz="2.75691829570279E-11" izz="3.16481883557101E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link16.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../../hw_description/meshes/Link16.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint16" type="revolute">
+    <origin xyz="3.0175E-05 -0.00014834 -0.032" rpy="0 0 0" />
+    <parent link="hw_Link15" />
+    <child link="hw_Link16" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <joint name="tool0_to_hw_base" type="fixed">
+    <parent link="tool0" />
+    <child link="hw_base_link" />
+    <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 1.5707963267948966" />
+  </joint>
+</robot>

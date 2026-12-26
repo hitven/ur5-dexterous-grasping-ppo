@@ -1,0 +1,604 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="hw">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="8.14960599004877E-11 9.32739128989279E-16 0.0344690087649867" rpy="0 0 0" />
+      <mass value="0.00966459652042726" />
+      <inertia ixx="7.493687527586E-06" ixy="-1.07695734618675E-14" ixz="-6.20268638003878E-15" iyy="7.49368766329176E-06" iyz="8.12339562614973E-21" izz="4.8702368211172E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="Link17">
+    <inertial>
+      <origin xyz="0.00104742449800013 4.18742940100142E-09 0.0655812410146681" rpy="0 0 0" />
+      <mass value="0.0192464711460036" />
+      <inertia ixx="4.87683164020453E-06" ixy="4.51987391247882E-12" ixz="4.22162256862517E-07" iyy="3.67090958015703E-06" iyz="1.00643924593942E-12" izz="4.36271702497582E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link17.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link17.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint17" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="Link17" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2" upper="2" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="Link18">
+    <inertial>
+      <origin xyz="-0.00529999999999985 -1.67834496300756E-16 1.25308999288087E-11" rpy="0 0 0" />
+      <mass value="0.000135063608248514" />
+      <inertia ixx="3.07592466743278E-09" ixy="4.01423578504604E-23" ixz="-1.11805822225348E-19" iyy="2.03295175621336E-10" iyz="2.4884150162822E-23" izz="3.02863597549736E-09" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link18.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link18.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint18" type="revolute">
+    <origin xyz="0.0053 0 0.0976" rpy="0 0 0" />
+    <parent link="Link17" />
+    <child link="Link18" />
+    <axis xyz="-1 0 0" />
+    <limit lower="-0.6" upper="0.6" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="Link19">
+    <inertial>
+      <origin xyz="0.00023053094551112 0.0100008228784477 0.0066979841208519" rpy="0 0 0" />
+      <mass value="0.00355185167062333" />
+      <inertia ixx="2.54044120229223E-07" ixy="-2.12866763384775E-11" ixz="8.14988893490105E-09" iyy="2.33474552746394E-07" iyz="9.52889048212941E-12" izz="4.07338077203167E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link19.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link19.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint19" type="revolute">
+    <origin xyz="-0.0053 -0.01 0" rpy="0 0 0" />
+    <parent link="Link18" />
+    <child link="Link19" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.2" upper="1.2" effort="10.0" velocity="3.141592653589793" />
+  </joint>
+  <link name="Link20">
+    <inertial>
+      <origin xyz="-0.00309302338120386 -0.00125426450331947 0.156122926607978" rpy="0 0 0" />
+      <mass value="0.0411587478747779" />
+      <inertia ixx="4.21215427610381E-05" ixy="1.39205532297464E-07" ixz="1.85758485573144E-07" iyy="2.40404131657372E-05" iyz="-2.18995953181018E-06" izz="1.97887791376015E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link20.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link20.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint20" type="fixed">
+    <origin xyz="0 0.01 -0.0976" rpy="0 0 0" />
+    <parent link="Link19" />
+    <child link="Link20" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="Link1">
+    <inertial>
+      <origin xyz="-0.000640437568114771 0.0078000038537789 0.0158974536682336" rpy="0 0 0" />
+      <mass value="0.00268352147947179" />
+      <inertia ixx="2.37965431260136E-07" ixy="9.32664950572213E-14" ixz="-1.83333964887811E-09" iyy="2.65094986020932E-07" iyz="1.46888531446038E-13" izz="5.827033071214E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint1" type="revolute">
+    <origin xyz="-0.0005 -0.0378 0.197" rpy="0 0 0" />
+    <parent link="Link20" />
+    <child link="Link1" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link5">
+    <inertial>
+      <origin xyz="-0.000948042293615448 0.00459999275300455 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957312E-08" ixy="-6.89568725331384E-11" ixz="-3.7352218325337E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412654E-10" izz="3.96833736894024E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link5.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint5" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="Link1" />
+    <child link="Link5" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link9">
+    <inertial>
+      <origin xyz="-0.000967453802220339 0.00665076394070711 0.0109710648678496" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.3476513073838E-08" ixy="1.35173566259434E-12" ixz="3.00910135617785E-09" iyy="1.0194798651905E-07" iyz="1.8965425783034E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link9.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link9.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint9" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="Link5" />
+    <child link="Link9" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link2">
+    <inertial>
+      <origin xyz="-0.000640437568114813 0.00780000385377884 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.00268352147947178" />
+      <inertia ixx="2.37965431260134E-07" ixy="9.3266495146764E-14" ixz="-1.83333964887856E-09" iyy="2.6509498602093E-07" iyz="1.46888531114641E-13" izz="5.82703307121402E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint2" type="revolute">
+    <origin xyz="-0.0005 -0.0189 0.201" rpy="0 0 0" />
+    <parent link="Link20" />
+    <child link="Link2" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link6">
+    <inertial>
+      <origin xyz="-0.000948042293615448 0.00459999275300455 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957312E-08" ixy="-6.89568725331564E-11" ixz="-3.73522183253382E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412653E-10" izz="3.96833736894025E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link6.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint6" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="Link2" />
+    <child link="Link6" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link10">
+    <inertial>
+      <origin xyz="-0.000967453802220353 0.00665076394070707 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.34765130738382E-08" ixy="1.35173566257092E-12" ixz="3.00910135617791E-09" iyy="1.01947986519051E-07" iyz="1.89654257834289E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link10.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link10.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint10" type="revolute">
+    <origin xyz="0 -0.002 0.023" rpy="0 0 0" />
+    <parent link="Link6" />
+    <child link="Link10" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link3">
+    <inertial>
+      <origin xyz="-0.000640437568114813 0.00780000385377888 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.0026835214794718" />
+      <inertia ixx="2.37965431260137E-07" ixy="9.32664950792759E-14" ixz="-1.83333964887831E-09" iyy="2.65094986020933E-07" iyz="1.46888531646297E-13" izz="5.82703307121402E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint3" type="revolute">
+    <origin xyz="-0.0005 -0.0001 0.204" rpy="0 0 0" />
+    <parent link="Link20" />
+    <child link="Link3" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link7">
+    <inertial>
+      <origin xyz="-0.000948042293612852 0.00459999275300461 0.0119510087889999" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.71226982957307E-08" ixy="-6.89568725331653E-11" ixz="-3.73522183253372E-09" iyy="1.12747725827414E-07" iyz="-7.61642903412619E-10" izz="3.96833736894024E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link7.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link7.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint7" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="Link3" />
+    <child link="Link7" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link11">
+    <inertial>
+      <origin xyz="-0.000967453802220339 0.00665076394070706 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.0017781501403446" />
+      <inertia ixx="8.34765130738383E-08" ixy="1.35173566257207E-12" ixz="3.0091013561778E-09" iyy="1.01947986519051E-07" iyz="1.89654257834741E-11" izz="2.74534598543648E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link11.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint11" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="Link7" />
+    <child link="Link11" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link4">
+    <inertial>
+      <origin xyz="-0.000640437568114799 0.00780000385377884 0.0158974536682337" rpy="0 0 0" />
+      <mass value="0.00268352147947179" />
+      <inertia ixx="2.37965431260136E-07" ixy="9.32664950790747E-14" ixz="-1.83333964887832E-09" iyy="2.65094986020932E-07" iyz="1.46888531293117E-13" izz="5.827033071214E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link4.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint4" type="revolute">
+    <origin xyz="-0.0005 0.0227 0.202" rpy="0 0 0" />
+    <parent link="Link20" />
+    <child link="Link4" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link8">
+    <inertial>
+      <origin xyz="-0.000948042293615392 0.00459999275300457 0.0119510087889993" rpy="0 0 0" />
+      <mass value="0.0018170224185833" />
+      <inertia ixx="9.7122698295731E-08" ixy="-6.89568725331748E-11" ixz="-3.73522183253379E-09" iyy="1.12747725827415E-07" iyz="-7.61642903412697E-10" izz="3.96833736894025E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link8.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link8.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint8" type="revolute">
+    <origin xyz="0 0.00345 0.032" rpy="0 0 0" />
+    <parent link="Link4" />
+    <child link="Link8" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link12">
+    <inertial>
+      <origin xyz="-0.000967453802220367 0.00665076394070706 0.0109710648678497" rpy="0 0 0" />
+      <mass value="0.00177815014034459" />
+      <inertia ixx="8.34765130738382E-08" ixy="1.35173566258012E-12" ixz="3.00910135617783E-09" iyy="1.01947986519051E-07" iyz="1.89654257834041E-11" izz="2.74534598543649E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link12.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint12" type="revolute">
+    <origin xyz="0 -0.00205 0.023" rpy="0 0 0" />
+    <parent link="Link8" />
+    <child link="Link12" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link13">
+    <inertial>
+      <origin xyz="-0.0030242461011071 8.50957165800213E-05 -0.00996606361116897" rpy="0 0 0" />
+      <mass value="0.00201168197932093" />
+      <inertia ixx="9.84653980387115E-08" ixy="2.83693730313743E-09" ixz="5.73124204912732E-09" iyy="9.52015668929686E-08" iyz="-1.439128989169E-08" izz="8.74022187723639E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link13.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint13" type="revolute">
+    <origin xyz="0.001 0.0271 0.1428" rpy="0 0 0" />
+    <parent link="Link20" />
+    <child link="Link13" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.6" upper="0.6" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link14">
+    <inertial>
+      <origin xyz="-0.00100379141431924 0.0122949361090271 -0.021119036264225" rpy="0 0 0" />
+      <mass value="0.00315372983755059" />
+      <inertia ixx="4.25008406754858E-07" ixy="3.48459297627163E-10" ixz="5.63608120963836E-09" iyy="4.54635054215775E-07" iyz="1.87355765609577E-08" izz="8.95048443276785E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link14.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint14" type="revolute">
+    <origin xyz="0.0025 -0.010653 -0.013455" rpy="1.5708 -1.2217 -1.5708" />
+    <parent link="Link13" />
+    <child link="Link14" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link15">
+    <inertial>
+      <origin xyz="-0.000991394833066025 0.00765169774835493 -0.0156473745307425" rpy="0 0 0" />
+      <mass value="0.00253318756949367" />
+      <inertia ixx="2.22763401835552E-07" ixy="-7.66009884936652E-13" ixz="9.51893665663472E-09" iyy="2.51333640651162E-07" iyz="-1.14456840403025E-12" izz="7.05587040423003E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link15.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link15.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint15" type="revolute">
+    <origin xyz="-3.0175E-05 0.0050983 -0.04" rpy="0 0 0" />
+    <parent link="Link14" />
+    <child link="Link15" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+  <link name="Link16">
+    <inertial>
+      <origin xyz="-0.000784092215656298 0.0076488594141118 -0.0105310197934569" rpy="0 0 0" />
+      <mass value="0.00187068866051377" />
+      <inertia ixx="1.00028129939002E-07" ixy="-4.88651137992543E-12" ixz="-2.85009425823171E-09" iyy="1.22360663134242E-07" iyz="2.75691829570279E-11" izz="3.16481883557101E-08" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link16.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/Link16.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="joint16" type="revolute">
+    <origin xyz="3.0175E-05 -0.00014834 -0.032" rpy="0 0 0" />
+    <parent link="Link15" />
+    <child link="Link16" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0" upper="1.2" effort="5.0" velocity="5.0" />
+  </joint>
+</robot>

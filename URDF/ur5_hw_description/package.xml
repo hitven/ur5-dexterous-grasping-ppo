@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>ur5_hw_description</name>
+  <version>0.1.0</version>
+  <description>Combined UR5 and laboratory wrist-hand description for Isaac Gym.</description>
+  <maintainer email="todo@example.com">Reinforcement Learning Project</maintainer>
+  <license>BSD-3-Clause</license>
+  <export>
+    <architecture_independent />
+  </export>
+</package>

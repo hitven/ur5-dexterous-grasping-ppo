@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "description": "Passive joint targets are computed from active hand joints with a 1:1 ratio.",
+  "couplings": [
+    {"joint": "joint1", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "little"},
+    {"joint": "joint5", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "little"},
+    {"joint": "joint9", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "little"},
+    {"joint": "joint2", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "ring"},
+    {"joint": "joint6", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "ring"},
+    {"joint": "joint10", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "ring"},
+    {"joint": "joint7", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "middle"},
+    {"joint": "joint11", "master": "joint3", "multiplier": 1.0, "offset": 0.0, "finger": "middle"},
+    {"joint": "joint8", "master": "joint4", "multiplier": 1.0, "offset": 0.0, "finger": "index"},
+    {"joint": "joint12", "master": "joint4", "multiplier": 1.0, "offset": 0.0, "finger": "index"},
+    {"joint": "joint15", "master": "joint14", "multiplier": 1.0, "offset": 0.0, "finger": "thumb"},
+    {"joint": "joint16", "master": "joint14", "multiplier": 1.0, "offset": 0.0, "finger": "thumb"}
+  ]
+}

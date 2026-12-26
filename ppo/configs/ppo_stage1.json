@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "name": "MlpPolicy",
+    "net_arch": {
+      "pi": [
+        256,
+        256
+      ],
+      "vf": [
+        256,
+        256
+      ]
+    },
+    "activation": "tanh",
+    "ortho_init": true,
+    "log_std_init": -0.5
+  },
+  "ppo": {
+    "learning_rate": 0.0001,
+    "n_steps": 512,
+    "batch_size": 256,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "clip_range_vf": null,
+    "ent_coef": 0.0,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.03,
+    "use_sde": false,
+    "sde_sample_freq": -1,
+    "verbose": 1,
+    "device": "auto"
+  },
+  "training": {
+    "num_envs": 4,
+    "num_envs_per_row": 2,
+    "total_timesteps": 200000,
+    "save_freq_timesteps": 10000,
+    "run_name": "stage1_ppo",
+    "model_dir": "artifacts/models",
+    "log_dir": "artifacts/logs",
+    "tensorboard": true,
+    "seed": 42,
+    "eval_on_checkpoint": true,
+    "eval_episodes": 12,
+    "eval_device": "cpu"
+  }
+}

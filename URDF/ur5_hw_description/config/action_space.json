@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "description": "Full 13-joint action catalog for UR5 + hw wrist-hand; the environment selects active joints via task.frozen_action_joints.",
+  "control": {
+    "sim_dt": 0.016666666666666666,
+    "action_repeat": 2,
+    "control_dt": 0.03333333333333333,
+    "action_min": -1.0,
+    "action_max": 1.0,
+    "target_mode": "incremental_joint_position",
+    "clip_to_joint_limits": true,
+    "safety_factor": 0.3,
+    "delta_q_max_rule": "safety_factor * velocity_limit * control_dt"
+  },
+  "mount": {
+    "parent_link": "tool0",
+    "child_link": "hw_base_link",
+    "joint_name": "tool0_to_hw_base",
+    "origin_xyz": [
+      0.0,
+      0.0,
+      0.03
+    ],
+    "origin_rpy": [
+      0.0,
+      0.0,
+      1.5707963267948966
+    ],
+    "status": "placeholder_until_adapter_cad_is_available"
+  },
+  "actions": [
+    {
+      "index": 0,
+      "joint": "shoulder_pan_joint",
+      "group": "ur5",
+      "lower": -6.283185307179586,
+      "upper": 6.283185307179586,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 150.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 1,
+      "joint": "shoulder_lift_joint",
+      "group": "ur5",
+      "lower": -6.283185307179586,
+      "upper": 6.283185307179586,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 150.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 2,
+      "joint": "elbow_joint",
+      "group": "ur5",
+      "lower": -3.141592653589793,
+      "upper": 3.141592653589793,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 150.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 3,
+      "joint": "wrist_1_joint",
+      "group": "ur5",
+      "lower": -6.283185307179586,
+      "upper": 6.283185307179586,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 28.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 4,
+      "joint": "wrist_2_joint",
+      "group": "ur5",
+      "lower": -6.283185307179586,
+      "upper": 6.283185307179586,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 28.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 5,
+      "joint": "wrist_3_joint",
+      "group": "ur5",
+      "lower": -6.283185307179586,
+      "upper": 6.283185307179586,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 28.0,
+      "limit_status": "official_ur5"
+    },
+    {
+      "index": 6,
+      "joint": "joint17",
+      "group": "wrist_module",
+      "lower": -2.0,
+      "upper": 2.0,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 10.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 7,
+      "joint": "joint18",
+      "group": "wrist_module",
+      "lower": -0.6,
+      "upper": 0.6,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 10.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 8,
+      "joint": "joint19",
+      "group": "wrist_module",
+      "lower": -1.2,
+      "upper": 1.2,
+      "delta_q_max": 0.031415926535898,
+      "velocity_limit": 3.141592653589793,
+      "effort_limit": 10.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 9,
+      "joint": "joint4",
+      "group": "hand",
+      "lower": 0.0,
+      "upper": 1.2,
+      "delta_q_max": 0.05,
+      "velocity_limit": 5.0,
+      "effort_limit": 5.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 10,
+      "joint": "joint3",
+      "group": "hand",
+      "lower": 0.0,
+      "upper": 1.2,
+      "delta_q_max": 0.05,
+      "velocity_limit": 5.0,
+      "effort_limit": 5.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 11,
+      "joint": "joint14",
+      "group": "hand",
+      "lower": 0.0,
+      "upper": 1.2,
+      "delta_q_max": 0.05,
+      "velocity_limit": 5.0,
+      "effort_limit": 5.0,
+      "limit_status": "simulation_reliable_placeholder"
+    },
+    {
+      "index": 12,
+      "joint": "joint13",
+      "group": "hand",
+      "lower": -0.6,
+      "upper": 0.6,
+      "delta_q_max": 0.05,
+      "velocity_limit": 5.0,
+      "effort_limit": 5.0,
+      "limit_status": "simulation_reliable_placeholder"
+    }
+  ]
+}

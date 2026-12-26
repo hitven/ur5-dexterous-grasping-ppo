@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "sim": {
+    "dt": 0.016666666666666666,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "num_envs": 1,
+    "num_envs_per_row": 1,
+    "env_lower": [
+      -1.6,
+      -1.6,
+      0.0
+    ],
+    "env_upper": [
+      1.6,
+      1.6,
+      2.5
+    ]
+  },
+  "assets": {
+    "robot_urdf": "../../URDF/ur5_hw_description/urdf/ur5_hw.urdf",
+    "action_space": "../../URDF/ur5_hw_description/config/action_space.json",
+    "joint_coupling": "../../URDF/ur5_hw_description/config/joint_coupling.json",
+    "palm_sensors": "../assets/palm_sensors_hw.json"
+  },
+  "table": {
+    "size_xyz": [
+      1.4,
+      2.0,
+      0.05
+    ],
+    "center_xyz": [
+      0.0,
+      0.0,
+      0.775
+    ],
+    "friction": 0.8,
+    "restitution": 0.0
+  },
+  "cube": {
+    "size_xyz": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "mass": 0.05,
+    "initial_position_xyz": [
+      0.25,
+      0.0,
+      0.827
+    ],
+    "initial_quaternion_xyzw": [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "friction": 1.0,
+    "restitution": 0.0
+  },
+  "robot": {
+    "position_xyz": [
+      -0.4,
+      0.0,
+      0.8
+    ],
+    "quaternion_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "initial_q": {
+      "shoulder_pan_joint": 0.0,
+      "shoulder_lift_joint": -1.5708,
+      "elbow_joint": -1.5708,
+      "wrist_1_joint": -1.5708,
+      "wrist_2_joint": 1.5708,
+      "wrist_3_joint": 0.0,
+      "joint17": 0.0,
+      "joint18": 0.0,
+      "joint19": 0.0,
+      "joint4": 0.0,
+      "joint3": 0.0,
+      "joint14": 0.0,
+      "joint13": 0.0
+    }
+  },
+  "controller": {
+    "arm_xyz": {
+      "stiffness": 2400.0,
+      "damping": 84.8528137423857,
+      "effort": 150.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.001
+    },
+    "arm_wrist": {
+      "stiffness": 1600.0,
+      "damping": 56.568542494923804,
+      "effort": 28.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.001
+    },
+    "wrist_module": {
+      "stiffness": 200.0,
+      "damping": 2.8284271247461903,
+      "effort": 10.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.0005
+    },
+    "finger": {
+      "stiffness": 40.0,
+      "damping": 0.7071067811865476,
+      "effort": 5.0,
+      "velocity": 5.0,
+      "armature": 0.0001
+    }
+  },
+  "task": {
+    "action_repeat": 2,
+    "frozen_action_joints": [
+      "joint17",
+      "joint18",
+      "joint19"
+    ],
+    "proximity_max_distance": 0.1,
+    "cube_initial_randomization": {
+      "enabled": true,
+      "x_range": [
+        0.2,
+        0.3
+      ],
+      "y_range": [
+        -0.08,
+        0.08
+      ],
+      "yaw_deg_range": [
+        0.0,
+        90.0
+      ]
+    },
+    "cube_mass_randomization": {
+      "enabled": true,
+      "mass_range": [
+        0.04,
+        0.1
+      ]
+    },
+    "cube_size_randomization": {
+      "enabled": true,
+      "edge_length_range": [
+        0.045,
+        0.055
+      ]
+    },
+    "fingertip_links": {
+      "little": "hw_Link9",
+      "ring": "hw_Link10",
+      "middle": "hw_Link11",
+      "index": "hw_Link12",
+      "thumb": "hw_Link16"
+    },
+    "contact": {
+      "finger_force_threshold": 0.5,
+      "hand_table_force_threshold": 10.0,
+      "arm_table_force_threshold": 50.0,
+      "arm_cube_force_threshold": 20.0,
+      "sustain_steps": 3
+    },
+    "termination": {
+      "mode": "grasp",
+      "max_steps": 240,
+      "pregrasp_angle_threshold_deg": 30.0,
+      "pregrasp_distance_threshold": 0.12,
+      "pregrasp_hold_steps": 15,
+      "grasp_lift_height": 0.08,
+      "grasp_stable_steps": 15,
+      "drop_detect_height": 0.08,
+      "drop_fail_steps": 9
+    }
+  }
+}

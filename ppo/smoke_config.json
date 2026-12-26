@@ -1,0 +1,109 @@
+{
+  "sim": {
+    "dt": 0.016666666666666666,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "steps": 240
+  },
+  "table": {
+    "size_xyz": [
+      1.4,
+      2.0,
+      0.05
+    ],
+    "center_xyz": [
+      0.0,
+      0.0,
+      0.775
+    ],
+    "friction": 0.8,
+    "restitution": 0.0
+  },
+  "robot": {
+    "pos_xyz": [
+      -0.4,
+      0.0,
+      0.8
+    ],
+    "initial_q": {
+      "shoulder_pan_joint": 0.0,
+      "shoulder_lift_joint": -1.5708,
+      "elbow_joint": -1.5708,
+      "wrist_1_joint": -1.5708,
+      "wrist_2_joint": 1.5708,
+      "wrist_3_joint": 0.0,
+      "joint17": 0.0,
+      "joint18": 0.0,
+      "joint19": 0.0,
+      "joint4": 0.0,
+      "joint3": 0.0,
+      "joint14": 0.0,
+      "joint13": 0.0
+    },
+    "rot_quat_xyzw": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "rot_note": "positive 180 degree rotation about world Z"
+  },
+  "cube": {
+    "size_xyz": [
+      0.05,
+      0.05,
+      0.05
+    ],
+    "center_xyz": [
+      0.25,
+      0.0,
+      0.827
+    ],
+    "mass": 0.05,
+    "density": 400.0,
+    "friction": 1.0,
+    "restitution": 0.0
+  },
+  "controller": {
+    "arm_xyz": {
+      "stiffness": 1200.0,
+      "damping": 60.0,
+      "effort": 150.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.001,
+      "joint_damping": 0.01
+    },
+    "arm_wrist": {
+      "stiffness": 800.0,
+      "damping": 40.0,
+      "effort": 28.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.001,
+      "joint_damping": 0.01
+    },
+    "wrist_module": {
+      "stiffness": 100.0,
+      "damping": 2.0,
+      "effort": 10.0,
+      "velocity": 3.141592653589793,
+      "armature": 0.0005,
+      "joint_damping": 0.01
+    },
+    "finger": {
+      "stiffness": 20.0,
+      "damping": 0.5,
+      "effort": 5.0,
+      "velocity": 5.0,
+      "armature": 0.0001,
+      "joint_damping": 0.005
+    }
+  },
+  "paths": {
+    "urdf": "../URDF/ur5_hw_description/urdf/ur5_hw.urdf",
+    "action_space": "../URDF/ur5_hw_description/config/action_space.json",
+    "report": "smoke_report.json"
+  }
+}
