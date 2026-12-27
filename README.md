@@ -20,8 +20,6 @@ dexgraspnet_ven/
 └── .gitignore
 ```
 
-旧毕设代码（`contact_net/`、`grasp_generation/`、`ppo_old/` 等）和 Isaac Gym 安装包不属于本仓库，已在 `.gitignore` 中排除。
-
 ## 环境说明
 
 - WSL2 + Ubuntu 22.04
